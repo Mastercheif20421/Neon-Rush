@@ -40,4 +40,10 @@ public class CameraFollow : MonoBehaviour
         shakeTimer = duration;
         shakeMagnitude = magnitude;
     }
+
+    public void SnapTo(Vector3 pos)
+    {   
+        basePos = pos + offset;
+        velocity = Vector3.zero;
+    }
 }

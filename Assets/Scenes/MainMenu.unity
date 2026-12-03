@@ -8750,16 +8750,16 @@ MonoBehaviour:
   - {fileID: 516390528}
   - {fileID: 739641520}
   levelScenes:
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Level1
+  - Level2
+  - Level3
+  - Level4
+  - Level5
+  - Level6
+  - Level7
+  - Level8
+  - Level9
+  - Level10
   startDelay: 0.3
   delayBetween: 0.7
   fallTime: 0.8
