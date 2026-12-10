@@ -25,16 +25,9 @@ public class Health : MonoBehaviour
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
 
-    private static HashSet<string> deadEnemies = new HashSet<string>();
-
     void Awake()
     {
         currentHealth = maxHealth;
-
-        if (!isPlayer && deadEnemies.Contains(gameObject.name))
-        {
-            Destroy(gameObject);
-        }
     }
 
     void Update()
@@ -122,8 +115,6 @@ public class Health : MonoBehaviour
         {
             Enemy enemy = GetComponent<Enemy>();
             if (enemy != null) enemy.enabled = false;
-
-            deadEnemies.Add(gameObject.name);
             Destroy(gameObject);
         }
     }
@@ -132,5 +123,12 @@ public class Health : MonoBehaviour
     private void TestDamage()
     {
         TakeDamage(1);
+    }
+
+    public void Kill()
+    {
+        if (isDead) return;
+        currentHealth = 0;
+        Die();
     }
 }

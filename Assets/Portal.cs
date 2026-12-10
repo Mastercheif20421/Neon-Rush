@@ -1,176 +1,63 @@
-
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class Portal : MonoBehaviour
 {
-    public enum Mode { LoadScene, TeleportToPortal }
-
-    [Header("Portal Settings")]
-    [SerializeField] private Mode mode = Mode.LoadScene;
-    [SerializeField] private string sceneToLoad = "Boss1";
-    [SerializeField] private Portal targetPortal;
-    [SerializeField] private Vector2 arrivalOffset = Vector2.zero;
-
-    [Header("Activation Area")]
-    [SerializeField] private Vector2 extraReach = new Vector2(0.5f, 1.5f);
-
-    [Header("Activation")]
-    [SerializeField] private bool requireKeyPress = false;
-    [SerializeField] private KeyCode key = KeyCode.E;
-    [SerializeField] private float cooldown = 1f;
-
-    private static float lockUntil;
+    [SerializeField] private Transform target;                          // where the player goes
+    [SerializeField] private Vector2 reach = new Vector2(0.5f, 1.5f);   // extra activation area around the portal
 
     private Collider2D portalCollider;
-    private Collider2D playerCollider;
     private Transform player;
+    private Collider2D playerCollider;
 
-    private bool wasInside;
-
-    void Awake()
+    void Start()
     {
         portalCollider = GetComponent<Collider2D>();
 
-        if (portalCollider == null)
+        GameObject p = GameObject.FindWithTag("Player");
+        if (p != null)
         {
-            Debug.LogError("Portal needs a Collider2D!", this);
+            player = p.transform;
+            playerCollider = p.GetComponent<Collider2D>();
         }
     }
 
     void Update()
     {
-        if (portalCollider == null) return;
+        if (target == null || player == null || playerCollider == null || portalCollider == null) return;
 
-        Bounds area = ActivationArea();
+        Bounds area = portalCollider.bounds;
+        area.Expand(new Vector3(reach.x * 2f, reach.y * 2f, 0f));
 
-        Collider2D[] hits = Physics2D.OverlapBoxAll(
-            area.center,
-            area.size,
-            0f
-        );
-
-        bool inside = false;
-
-        foreach (Collider2D hit in hits)
+        if (area.Intersects(playerCollider.bounds))
         {
-            if (!hit.CompareTag("Player") &&
-                !hit.transform.root.CompareTag("Player"))
-                continue;
-
-            playerCollider = hit;
-
-            Rigidbody2D rb = hit.attachedRigidbody;
-
-            player = rb != null ? rb.transform : hit.transform.root;
-
-            inside = true;
-            break;
+            Teleport();
         }
-
-        // Player has left the portal
-        if (!inside)
-        {
-            wasInside = false;
-            player = null;
-            playerCollider = null;
-            return;
-        }
-
-        // Activate once when entering
-        if (!wasInside && !requireKeyPress)
-        {
-            Use();
-        }
-
-        // Allow pressing E while inside
-        if (requireKeyPress && Input.GetKeyDown(key))
-        {
-            Use();
-        }
-
-        wasInside = true;
     }
 
-    Bounds ActivationArea()
+    void Teleport()
     {
-        Bounds b = portalCollider.bounds;
-
-        b.Expand(new Vector3(
-            extraReach.x * 2f,
-            extraReach.y * 2f,
-            0f
-        ));
-
-        return b;
-    }
-
-    void Use()
-    {
-        if (player == null) return;
-        if (Time.time < lockUntil) return;
-
-        if (mode == Mode.LoadScene)
+        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+        if (rb != null)
         {
-            if (Application.CanStreamedLevelBeLoaded(sceneToLoad))
-            {
-                SceneManager.LoadScene(sceneToLoad);
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "Portal: scene '" + sceneToLoad +
-                    "' is not in the Scene List."
-                );
-            }
+            rb.linearVelocity = Vector2.zero;
+            rb.position = target.position;
         }
-        else if (mode == Mode.TeleportToPortal)
-        {
-            if (targetPortal == null)
-            {
-                Debug.LogWarning("Portal has no target portal!", this);
-                return;
-            }
+        player.position = target.position;
 
-            lockUntil = Time.time + cooldown;
+        CameraFollow cam = FindFirstObjectByType<CameraFollow>();
+        if (cam != null) cam.SnapTo(player.position);
 
-            Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
-
-            if (rb != null)
-            {
-                rb.linearVelocity = Vector2.zero;
-            }
-
-            player.position =
-                (Vector2)targetPortal.transform.position + arrivalOffset;
-
-            CameraFollow cam = FindFirstObjectByType<CameraFollow>();
-
-            if (cam != null)
-            {
-                cam.SnapTo(player.position);
-            }
-        }
+        enabled = false;   // this portal has done its job, nothing goes back
     }
 
     void OnDrawGizmosSelected()
     {
         Collider2D col = GetComponent<Collider2D>();
-
         if (col == null) return;
 
         Bounds b = col.bounds;
-
-        b.Expand(new Vector3(
-            extraReach.x * 2f,
-            extraReach.y * 2f,
-            0f
-        ));
-
+        b.Expand(new Vector3(reach.x * 2f, reach.y * 2f, 0f));
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireCube(b.center, b.size);
-
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireCube(col.bounds.center, col.bounds.size);
     }
 }
