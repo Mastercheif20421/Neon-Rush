@@ -12,34 +12,34 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/Level1.unity
+    path: Assets/Scenes/Level1.unity
     guid: 20367ccf50a38db16821eb64b0554501
   - enabled: 1
-    path: Assets/Level2.unity
+    path: Assets/Scenes/Level2.unity
     guid: 83171186c956d48708bbbeacdc50b494
   - enabled: 1
-    path: Assets/Level3.unity
+    path: Assets/Scenes/Level3.unity
     guid: a59705e7a06734e48bd8b78bed9d6a10
   - enabled: 1
-    path: Assets/Level4.unity
+    path: Assets/Scenes/Level4.unity
     guid: 2751aa2b632234be78bca6a6c55a2720
   - enabled: 1
-    path: Assets/Level5.unity
+    path: Assets/Scenes/Level5.unity
     guid: a960ebd35699a7b16b4d3ef37156c7fb
   - enabled: 1
-    path: Assets/Level6.unity
+    path: Assets/Scenes/Level6.unity
     guid: 977a8c7cb6bfba845840331d8b01d07c
   - enabled: 1
-    path: Assets/Level7.unity
+    path: Assets/Scenes/Level7.unity
     guid: 10f3b8a6a6a774f70834c1878cb29829
   - enabled: 1
-    path: Assets/Level8.unity
+    path: Assets/Scenes/Level8.unity
     guid: f65abf9d35b8fbcae8fcd82a43bba3ff
   - enabled: 1
-    path: Assets/Level9.unity
+    path: Assets/Scenes/Level9.unity
     guid: 18eec13d2badb849bae597689aacf772
   - enabled: 1
-    path: Assets/Level10.unity
+    path: Assets/Scenes/Level10.unity
     guid: f1002ae446a944cd28a617d225be0223
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
