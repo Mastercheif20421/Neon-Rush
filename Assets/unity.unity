@@ -23696,10 +23696,10 @@ MonoBehaviour:
   beamLine: {fileID: 1564437448}
   cooldownText: {fileID: 1589618532}
   ultKey: 113
-  cooldown: 5
+  cooldown: 60
   beamLength: 40
   beamThickness: 0.8
-  damage: 9999
+  damage: 20
   holdTime: 0.2
   fadeTime: 1
   muzzleParticles: {fileID: 514058965}

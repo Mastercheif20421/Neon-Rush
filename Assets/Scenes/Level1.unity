@@ -8891,7 +8891,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9e757a999662196298950b3a2c12643, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 30
+  maxHealth: 40
   isPlayer: 0
   alsoHide: []
   flashSprite: {fileID: 0}
