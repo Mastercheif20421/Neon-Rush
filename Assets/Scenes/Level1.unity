@@ -8891,7 +8891,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9e757a999662196298950b3a2c12643, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 40
+  maxHealth: 50
   isPlayer: 0
   alsoHide: []
   flashSprite: {fileID: 0}
@@ -42029,10 +42029,10 @@ MonoBehaviour:
   beamLine: {fileID: 1564437448}
   cooldownText: {fileID: 1589618532}
   ultKey: 113
-  cooldown: 5
+  cooldown: 30
   beamLength: 40
   beamThickness: 0.8
-  damage: 9999
+  damage: 20
   holdTime: 0.2
   fadeTime: 1
   muzzleParticles: {fileID: 514058965}
